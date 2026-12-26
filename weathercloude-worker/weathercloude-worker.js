@@ -25,13 +25,34 @@ const WUNDERGROUND_API_KEY = 'f6d2efe5720d47ea92efe5720df7eaa8';
 const WUNDERGROUND_SELECTED_STATIONS = [
   {
     id: 'IVENIC160',
-    displayName: 'Cannaregio – Palestra Marsico',
+    displayName: 'S. Alvise – Palestra Marsico',
     sector: 'Sant’Alvise / ex Umberto I',
     networkRole: 'principale',
     networkOrder: 0.5,
     optional: false
+  },
+  {
+    id: 'IVENIC24',
+    displayName: 'Squero dei Muti',
+    sector: 'Squero dei Muti / Cannaregio',
+    networkRole: 'supporto',
+    networkOrder: 0.6,
+    optional: false
   }
 ];
+
+const WUNDERGROUND_STATION_INFO = {
+  IVENIC160: {
+    name: 'Palestra Marsico',
+    city: 'Venezia',
+    location: 'Sant’Alvise, Cannaregio'
+  },
+  IVENIC24: {
+    name: 'Squero dei Muti',
+    city: 'Venezia',
+    location: 'Squero dei Muti, Cannaregio'
+  }
+};
 
 // Gli ID che ci hai mandato dalle pagine /map#...
 const STATION_IDS = [
@@ -233,12 +254,14 @@ async function fetchWundergroundStation(id) {
     ? Math.max(0, Math.round((Date.now() - updatedAt) / 60000))
     : null;
 
+  const stationInfo = WUNDERGROUND_STATION_INFO[id] || {};
+
   return {
     id,
     source: 'wunderground',
-    name: 'Palestra Marsico',
-    city: 'Venezia',
-    location: 'Sant’Alvise, Cannaregio',
+    name: stationInfo.name || 'Stazione Weather Underground',
+    city: stationInfo.city || 'Venezia',
+    location: stationInfo.location || null,
     lat: numericOrNull(observation.lat),
     lon: numericOrNull(observation.lon),
     altitude: numericOrNull(metric.elev),
